@@ -4,6 +4,16 @@ OpsPilot 365 is a service-operations workspace for Northstar Operations Group, a
 
 An employee request is received, classified, routed, approved or rejected, fulfilled by a person, and closed. Every consequential change is stored as a case event and an audit event. The running application uses a local case store and a delegated Microsoft Graph client. Power Automate, Copilot Studio, Dataverse, SharePoint and Teams were **not** created in a tenant: this machine has no Power Platform CLI session and no Entra app credentials.
 
+## Why it exists
+
+Internal requests in a Microsoft 365 workplace often end up spread across forms, email approvals and spreadsheets, which makes it hard to see who approved what or why a case stalled. I built this to work through the full request lifecycle properly, with routing, approvals, SLA timers and an audit trail, before wiring any of it into a real tenant.
+
+## Stack
+
+- Case service: Python, FastAPI, Pydantic, SQLite, MSAL and httpx for Microsoft Graph
+- Command centre: React 18, TypeScript, Vite, Tailwind CSS
+- Power Platform: written specifications only (Power Automate, Copilot Studio, Dataverse)
+
 ## What runs here
 
 | Piece | State |
@@ -51,11 +61,11 @@ The seed replays the policy engine. Approval decisions in that seed are stamped 
 
 ## Repository map
 
-- `graph-service/` — case policy, SLA calendar, audit, Graph gateway
-- `frontend/` — command centre
-- `power-platform/specifications/` — maker instructions, explicitly not solution exports
-- `docs/` — architecture, security, flow design, licensing and test notes
-- `sample-data/` — scenario catalogue
+- `graph-service/`: case policy, SLA calendar, audit, Graph gateway
+- `frontend/`: command centre
+- `power-platform/specifications/`: maker instructions, explicitly not solution exports
+- `docs/`: architecture, security, flow design, licensing and test notes
+- `sample-data/`: scenario catalogue
 
 ## Licence
 
