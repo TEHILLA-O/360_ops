@@ -34,7 +34,7 @@ export function ApprovalsView() {
         <h2 className="text-2xl">Decisions stay attached to the case</h2>
         <p className="mt-2 max-w-3xl text-sm text-slate">
           This screen reads approval rows from the case store. It does not complete a Microsoft Approvals task.
-          Rows marked local simulation were written by the demonstration seed or an administrator lab action.
+          Rows marked local simulation were written by the seed or an administrator lab action.
         </p>
       </header>
       <ul className="space-y-3">
